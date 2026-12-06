@@ -16,5 +16,27 @@ fn main() {
     println!("{}", x);
     println!("{}", y); // works because the integers are on stack and stack values are easily copied.
 
+    // function calling logic
+    let s: String = String::from("hello");
+    let y = append(s);
+    // println!("{}, world!", s); // error: s is moved to y (function calling by passing params also treated as moving)
+    println!("{}", y);
 
+    // function calling logic corrected
+    let mut s1: String = String::from("hello");
+    println!("{}", s1);
+    append_corrected(&mut s1);
+    println!("{}", s1);
+
+    let r1 = &mut s1;
+    // let r2 = &mut s1; // error: can not have 2 mutable refs in the same scope.
+    // println!("{}, {}", r1, r2);
+}
+
+fn append(x: String) -> String {
+    x + ", Some Data"
+}
+
+fn append_corrected(x: &mut String) {
+    x.push_str(" Some Data")
 }
